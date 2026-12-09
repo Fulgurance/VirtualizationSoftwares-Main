@@ -1,512 +1,302 @@
-DEFAULT_CONFIGURATION
-    FILE_USER
-        root
-    FILE_GROUP
-        root
-    FILE_MODE
-        0644
-    DIRECTORY_USER
-        root
-    DIRECTORY_GROUP
-        root
-    DIRECTORY_MODE
-        0755
-    CAPABILITIES
-    ACL
-    SELINUX
-        LABEL
-            policy
+DEFAULTCONFIGURATION
+    fileUser:       root
+    fileGroup:      root
+    fileMode:       0644
+    directoryUser:  root
+    directoryGroup: root
+    directoryMode:  0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
 DESCRIPTORS
-    ENTRY
-        TARGET
-            /usr/lib/udev/VBoxCreateUSBNode.sh
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/udev/VBoxCreateUSBNode.sh
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBox.sh
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBox.sh
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxAutostart
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxAutostart
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxBalloonCtrl
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxBalloonCtrl
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxBugReport
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxBugReport
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxCpuReport
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxCpuReport
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxExtPackHelperApp
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxExtPackHelperApp
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxHeadless
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxHeadless
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxManage
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxManage
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxNetAdpCtl
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxNetAdpCtl
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxNetDHCP
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxNetDHCP
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxNetNAT
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxNetNAT
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxSVC
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxSVC
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxVMMPreload
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxVMMPreload
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VBoxVolInfo
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VBoxVolInfo
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VirtualBox
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VirtualBox
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/VirtualBoxVM
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            4755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/VirtualBoxVM
+    type:         file
+    user:         root
+    group:        root
+    mode:         4755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/vboxdrv.sh
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/vboxdrv.sh
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/vboximg-mount
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/vboximg-mount
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/vboxshell.py
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/vboxshell.py
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        TARGET
-            /usr/lib/virtualbox/vboxweb-service.sh
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/lib/virtualbox/vboxweb-service.sh
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /bin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /bin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/init.d/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/init.d/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/local.d/*.start
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/local.d/*.start
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /etc/local.d/*.stop
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /etc/local.d/*.stop
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /sbin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/bin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/bin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/libexec/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/libexec/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
 
-    ENTRY
-        PATTERN
-            /usr/sbin/*
-        TYPE
-            file
-        USER
-            root
-        GROUP
-            root
-        MODE
-            0755
-        CAPABILITIES
-        ACL
-        SELINUX
-            LABEL
-                policy
+    target:       /usr/sbin/*
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
