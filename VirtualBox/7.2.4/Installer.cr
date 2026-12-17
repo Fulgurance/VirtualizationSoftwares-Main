@@ -124,7 +124,6 @@ class Target < ISM::Software
         makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/virtualbox")
         makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/applications")
 
-        #Generate temporary symlink for kernel module installation
 
         makeLink(   target: "/lib/modules/#{mainKernelVersion}/modules.order",
                     path:   "#{moduleDirectory}/modules.order",
@@ -138,14 +137,12 @@ class Target < ISM::Software
                     path:   "#{moduleDirectory}/modules.builtin.modinfo",
                     type:   :symbolicLinkByOverwrite)
 
-        #Prepare kernel module installation
 
         makeSource( arguments:              "install",
                     path:                   "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/src",
                     environment:            {"INSTALL_MOD_PATH" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"},
                     environmentFilePath:    "#{mainWorkDirectoryPath}/env.sh")
 
-        #Prepare file installation
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/VBoxCreateUSBNode.sh",
                     newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/udev/VBoxCreateUSBNode.sh")
@@ -166,7 +163,6 @@ class Target < ISM::Software
                     newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/applications/virtualbox.desktop")
 
 
-        #Prepare library installation
 
         virtualboxLibFiles.each do |filename|
 
@@ -179,7 +175,6 @@ class Target < ISM::Software
                     path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/virtualbox/VRDPAuth.so",
                     type:   :symbolicLinkByOverwrite)
 
-        #Prepare binary installation
 
         virtualboxSymlinks.each do |filename|
 
@@ -201,7 +196,6 @@ class Target < ISM::Software
                     path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/vboximg-mount",
                     type:   :symbolicLinkByOverwrite)
 
-        #Prepare udev rules installation
 
         udevData = <<-CODE
         SUBSYSTEM=="usb_device", ACTION!="remove", RUN="/usr/lib/udev/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
@@ -211,7 +205,6 @@ class Target < ISM::Software
         CODE
         fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/udev/rules.d/10-virtualbox.rules",udevData)
 
-        #Delete generated temporary symlink for kernel module installation
 
         deleteFile("#{moduleDirectory}/modules.order")
         deleteFile("#{moduleDirectory}/modules.builtin")
