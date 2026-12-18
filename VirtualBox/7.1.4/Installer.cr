@@ -113,16 +113,16 @@ class Target < ISM::Software
             virtualboxSymlinks.push("VBoxSDL")
         end
 
-        moduleDirectory = "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/lib/modules/#{mainKernelVersion}"
+        moduleDirectory = "#{builtSoftwareDirectoryPath}#{rootPath}/lib/modules/#{mainKernelVersion}"
 
         makeDirectory(moduleDirectory)
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/udev/rules.d/")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/virtualbox")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/icons")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/pixmaps")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/virtualbox")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/applications")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/udev/rules.d/")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/virtualbox")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/icons")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/pixmaps")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/virtualbox")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/applications")
 
 
         makeLink(   target: "/lib/modules/#{mainKernelVersion}/modules.order",
@@ -140,60 +140,60 @@ class Target < ISM::Software
 
         makeSource( arguments:              "install",
                     path:                   "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/src",
-                    environment:            {"INSTALL_MOD_PATH" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"},
+                    environment:            {"INSTALL_MOD_PATH" => "#{builtSoftwareDirectoryPath}#{rootPath}"},
                     environmentFilePath:    "#{mainWorkDirectoryPath}/env.sh")
 
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/VBoxCreateUSBNode.sh",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/udev/VBoxCreateUSBNode.sh")
+                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/udev/VBoxCreateUSBNode.sh")
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/icons",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/icons/hicolor")
+                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/icons/hicolor")
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/VBox.png",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/pixmaps/virtualbox.png")
+                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/pixmaps/virtualbox.png")
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/nls",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/virtualbox/nls")
+                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/virtualbox/nls")
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/UnattendedTemplates",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/virtualbox/UnattendedTemplates")
+                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/virtualbox/UnattendedTemplates")
 
         moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/virtualbox.desktop",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/share/applications/virtualbox.desktop")
+                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/applications/virtualbox.desktop")
 
 
 
         virtualboxLibFiles.each do |filename|
 
             moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/#{filename}",
-                        newPath:    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/virtualbox/#{filename}")
+                        newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/virtualbox/#{filename}")
 
         end
 
         makeLink(   target: "VBoxAuth.so",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/virtualbox/VRDPAuth.so",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/virtualbox/VRDPAuth.so",
                     type:   :symbolicLinkByOverwrite)
 
 
         virtualboxSymlinks.each do |filename|
 
             makeLink(   target: "/usr/lib/virtualbox/#{filename}",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/#{filename}",
+                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/#{filename}",
                         type:   :symbolicLinkByOverwrite)
 
         end
 
         makeLink(   target: "/usr/lib/virtualbox/VBoxVolInfo",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/VBoxVolInfo",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/VBoxVolInfo",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "/usr/lib/virtualbox/vbox-img",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/vbox-img",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/vbox-img",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "/usr/lib/virtualbox/vboximg-mount",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/vboximg-mount",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/vboximg-mount",
                     type:   :symbolicLinkByOverwrite)
 
 
@@ -203,7 +203,7 @@ class Target < ISM::Software
         SUBSYSTEM=="usb_device", ACTION=="remove", RUN="/usr/lib/udev/VBoxCreateUSBNode.sh --remove $major $minor"
         SUBSYSTEM=="usb", ACTION=="remove", ENV{DEVTYPE}=="usb_device", RUN="/usr/lib/udev/VBoxCreateUSBNode.sh --remove $major $minor"
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/lib/udev/rules.d/10-virtualbox.rules",udevData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/udev/rules.d/10-virtualbox.rules",udevData)
 
 
         deleteFile("#{moduleDirectory}/modules.order")
