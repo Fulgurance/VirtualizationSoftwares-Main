@@ -19,22 +19,15 @@ DEPENDENCIES
         @MultimediaLibraries-Main:Libvpx>=1.13.0
         @Archivers-Main:Makeself>=2.5.0
         @GraphicsLibraries-Main:Glslang>=14.2.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Sdl2
     description: Enable sdl2 support
     active: true
     dependencies:
         @GraphicsLibraries-Main:Sdl2>=2.28.2
-    kernelDependencies:
 
     name: Qt
     description: Enable qt support
     active: true
     dependencies:
         @QtLibraries-Main:Qtscxml>=6.0.0 ~ <7.0.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
