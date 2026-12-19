@@ -11,14 +11,14 @@ DESCRIPTION
 WEBSITE
     https://www.virtualbox.org/
 DEPENDENCIES
-        @SystemGroups-Main:Vboxusers>=0.1.0
-        @Utilities-Main:Acpica>=0.0.0-20240322
-        @BaseLibraries-Main:Libidl>=0.8.14
-        @GraphicsLibraries-Main:Glu>=9.0.3
-        @ProgrammingTools-Main:Yasm>=1.3.0
-        @MultimediaLibraries-Main:Libvpx>=1.13.0
-        @Archivers-Main:Makeself>=2.5.0
-        @GraphicsLibraries-Main:Glslang>=14.2.0
+    @SystemGroups-Main:Vboxusers>=0.1.0
+    @Utilities-Main:Acpica>=0.0.0-20240322
+    @BaseLibraries-Main:Libidl>=0.8.14
+    @GraphicsLibraries-Main:Glu>=9.0.3
+    @ProgrammingTools-Main:Yasm>=1.3.0
+    @MultimediaLibraries-Main:Libvpx>=1.13.0
+    @Archivers-Main:Makeself>=2.5.0
+    @GraphicsLibraries-Main:Glslang>=14.2.0
 OPTIONS
     name: Sdl2
     description: Enable sdl2 support
