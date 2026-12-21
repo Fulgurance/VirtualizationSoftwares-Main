@@ -1,5 +1,3 @@
-PORT
-    VirtualizationSoftwares-Main
 NAME
     VirtualBox
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Powerful x86 and AMD64/Intel64 virtualization product for enterprise as well as home use
+    Runs guest operating systems in virtual machines with configurable virtual hardware.
 WEBSITE
     https://www.virtualbox.org/
 DEPENDENCIES
