@@ -29,3 +29,14 @@ OPTIONS
     active: true
     dependencies:
         @QtLibraries-Main:Qtscxml>=6.0.0 ~ <7.0.0
+ALLOWEDLOCALTOOLS
+    name: Kmk
+    type: Binary
+    location: Source
+    path: kBuild/bin/linux.amd64/kmk
+    phases: Build
+    name: Environment
+    type: EnvironmentScript
+    location: Source
+    path: env.sh
+    phases: Build PrepareInstallation

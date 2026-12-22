@@ -3,12 +3,12 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "#{option("Sdl2") ? "" : "--disable-sdl"}   \
-                                    #{option("Qt") ? "" : "--disable-qt"}       \
+        runConfigureCommand(arguments:  "#{option(name: "Sdl2") ? "" : "--disable-sdl"}   \
+                                    #{option(name: "Qt") ? "" : "--disable-qt"}       \
                                     --disable-java                              \
                                     --disable-docs                              \
                                     --disable-vmmraw",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
@@ -24,14 +24,14 @@ class Target < ISM::Software
         VBOX_WITH_TESTCASES :=
         VBOX_WITH_TESTSUITE :=
         CODE
-        fileWriteData("#{mainWorkDirectoryPath}/LocalConfig.kmk",localConfigKmkData)
+        writeFile(path: "#{sourcePath}/LocalConfig.kmk",data: localConfigKmkData)
 
-        runFile(file:                   "kBuild/bin/linux.amd64/kmk all",
-                path:                   mainWorkDirectoryPath,
-                environmentFilePath:    "#{mainWorkDirectoryPath}/env.sh")
+        runLocalTool(name: "Kmk", arguments: "all",
+                path:                   sourcePath,
+                environmentTool:        "Environment")
 
-        makeSource( path:                   "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/src",
-                    environmentFilePath:    "#{mainWorkDirectoryPath}/env.sh")
+        runMakeCommand( path:                   "#{sourcePath}/out/linux.amd64/release/bin/src",
+                    environmentTool:        "Environment")
     end
     
     def prepareInstallation
@@ -109,91 +109,91 @@ class Target < ISM::Software
                                 "vboxwebsrv",
                                 "virtualbox",
                                 "virtualboxvm"]
-        if option("Sdl2")
+        if option(name: "Sdl2")
             virtualboxSymlinks.push("VBoxSDL")
         end
 
-        moduleDirectory = "#{builtSoftwareDirectoryPath}#{rootPath}/lib/modules/#{mainKernelVersion}"
+        moduleDirectory = "#{stagedPath}/lib/modules/#{mainKernelVersion}"
 
-        makeDirectory(moduleDirectory)
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/udev/rules.d/")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/virtualbox")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/icons")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/pixmaps")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/virtualbox")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/applications")
+        createDirectory(path: moduleDirectory)
+        createDirectory(path: "#{stagedPath}/usr/bin")
+        createDirectory(path: "#{stagedPath}/usr/lib/udev/rules.d/")
+        createDirectory(path: "#{stagedPath}/usr/lib/virtualbox")
+        createDirectory(path: "#{stagedPath}/usr/share/icons")
+        createDirectory(path: "#{stagedPath}/usr/share/pixmaps")
+        createDirectory(path: "#{stagedPath}/usr/share/virtualbox")
+        createDirectory(path: "#{stagedPath}/usr/share/applications")
 
 
-        makeLink(   target: "/lib/modules/#{mainKernelVersion}/modules.order",
+        createSymlink(   target: "/lib/modules/#{mainKernelVersion}/modules.order",
                     path:   "#{moduleDirectory}/modules.order",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "/lib/modules/#{mainKernelVersion}/modules.builtin",
+        createSymlink(   target: "/lib/modules/#{mainKernelVersion}/modules.builtin",
                     path:   "#{moduleDirectory}/modules.builtin",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "/lib/modules/#{mainKernelVersion}/modules.builtin.modinfo",
+        createSymlink(   target: "/lib/modules/#{mainKernelVersion}/modules.builtin.modinfo",
                     path:   "#{moduleDirectory}/modules.builtin.modinfo",
                     type:   :symbolicLinkByOverwrite)
 
 
-        makeSource( arguments:              "install",
-                    path:                   "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/src",
-                    environment:            {"INSTALL_MOD_PATH" => "#{builtSoftwareDirectoryPath}#{rootPath}"},
-                    environmentFilePath:    "#{mainWorkDirectoryPath}/env.sh")
+        runMakeCommand( arguments:              "install",
+                    path:                   "#{sourcePath}/out/linux.amd64/release/bin/src",
+                    environment:            {"INSTALL_MOD_PATH" => "#{stagedPath}"},
+                    environmentTool:        "Environment")
 
 
-        moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/VBoxCreateUSBNode.sh",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/udev/VBoxCreateUSBNode.sh")
+        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/VBoxCreateUSBNode.sh",
+                    newPath:    "#{stagedPath}/usr/lib/udev/VBoxCreateUSBNode.sh")
 
-        moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/icons",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/icons/hicolor")
+        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/icons",
+                    newPath:    "#{stagedPath}/usr/share/icons/hicolor")
 
-        moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/VBox.png",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/pixmaps/virtualbox.png")
+        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/VBox.png",
+                    newPath:    "#{stagedPath}/usr/share/pixmaps/virtualbox.png")
 
-        moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/nls",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/virtualbox/nls")
+        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/nls",
+                    newPath:    "#{stagedPath}/usr/share/virtualbox/nls")
 
-        moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/UnattendedTemplates",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/virtualbox/UnattendedTemplates")
+        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/UnattendedTemplates",
+                    newPath:    "#{stagedPath}/usr/share/virtualbox/UnattendedTemplates")
 
-        moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/virtualbox.desktop",
-                    newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/share/applications/virtualbox.desktop")
+        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/virtualbox.desktop",
+                    newPath:    "#{stagedPath}/usr/share/applications/virtualbox.desktop")
 
 
 
         virtualboxLibFiles.each do |filename|
 
-            moveFile(   path:       "#{mainWorkDirectoryPath}/out/linux.amd64/release/bin/#{filename}",
-                        newPath:    "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/virtualbox/#{filename}")
+            moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/#{filename}",
+                        newPath:    "#{stagedPath}/usr/lib/virtualbox/#{filename}")
 
         end
 
-        makeLink(   target: "VBoxAuth.so",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/virtualbox/VRDPAuth.so",
+        createSymlink(   target: "VBoxAuth.so",
+                    path:   "#{stagedPath}/usr/lib/virtualbox/VRDPAuth.so",
                     type:   :symbolicLinkByOverwrite)
 
 
         virtualboxSymlinks.each do |filename|
 
-            makeLink(   target: "/usr/lib/virtualbox/#{filename}",
-                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/#{filename}",
+            createSymlink(   target: "/usr/lib/virtualbox/#{filename}",
+                        path:   "#{stagedPath}/usr/bin/#{filename}",
                         type:   :symbolicLinkByOverwrite)
 
         end
 
-        makeLink(   target: "/usr/lib/virtualbox/VBoxVolInfo",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/VBoxVolInfo",
+        createSymlink(   target: "/usr/lib/virtualbox/VBoxVolInfo",
+                    path:   "#{stagedPath}/usr/bin/VBoxVolInfo",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "/usr/lib/virtualbox/vbox-img",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/vbox-img",
+        createSymlink(   target: "/usr/lib/virtualbox/vbox-img",
+                    path:   "#{stagedPath}/usr/bin/vbox-img",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "/usr/lib/virtualbox/vboximg-mount",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/vboximg-mount",
+        createSymlink(   target: "/usr/lib/virtualbox/vboximg-mount",
+                    path:   "#{stagedPath}/usr/bin/vboximg-mount",
                     type:   :symbolicLinkByOverwrite)
 
 
@@ -203,12 +203,12 @@ class Target < ISM::Software
         SUBSYSTEM=="usb_device", ACTION=="remove", RUN="/usr/lib/udev/VBoxCreateUSBNode.sh --remove $major $minor"
         SUBSYSTEM=="usb", ACTION=="remove", ENV{DEVTYPE}=="usb_device", RUN="/usr/lib/udev/VBoxCreateUSBNode.sh --remove $major $minor"
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}/usr/lib/udev/rules.d/10-virtualbox.rules",udevData)
+        writeFile(path: "#{stagedPath}/usr/lib/udev/rules.d/10-virtualbox.rules",data: udevData)
 
 
-        deleteFile("#{moduleDirectory}/modules.order")
-        deleteFile("#{moduleDirectory}/modules.builtin")
-        deleteFile("#{moduleDirectory}/modules.builtin.modinfo")
+        deleteFile(path: "#{moduleDirectory}/modules.order")
+        deleteFile(path: "#{moduleDirectory}/modules.builtin")
+        deleteFile(path: "#{moduleDirectory}/modules.builtin.modinfo")
     end
 
     def install
@@ -221,8 +221,8 @@ class Target < ISM::Software
     def showInformations
         super
 
-        showInfo("After the installation, if you wish a user able to use Virtualbox, add it in the vboxusers system group")
-        showInfo("Please notice as well the module vboxdrv will need to be load")
+        showInfo(message: "After the installation, if you wish a user able to use Virtualbox, add it in the vboxusers system group")
+        showInfo(message: "Please notice as well the module vboxdrv will need to be load")
     end
 
 end
