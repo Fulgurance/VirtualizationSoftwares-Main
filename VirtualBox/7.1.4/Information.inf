@@ -17,6 +17,8 @@ DEPENDENCIES
     @MultimediaLibraries-Main:Libvpx>=1.13.0
     @Archivers-Main:Makeself>=2.5.0
     @GraphicsLibraries-Main:Glslang>=14.2.0
+KERNELDEPENDENCIES
+    CONFIG_MODULES
 OPTIONS
     name: Sdl2
     description: Enable sdl2 support
