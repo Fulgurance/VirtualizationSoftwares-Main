@@ -3,12 +3,13 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "#{option(name: "Sdl2") ? "" : "--disable-sdl"}   \
-                                    #{option(name: "Qt") ? "" : "--disable-qt"}       \
-                                    --disable-java                              \
-                                    --disable-docs                              \
-                                    --disable-vmmraw",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "#{option(name: "Sdl2") ? "" : "--disable-sdl"}   \
+                                 #{option(name: "Qt") ? "" : "--disable-qt"}       \
+                                 --disable-java                              \
+                                 --disable-docs                              \
+                                 --disable-vmmraw",
+                     path: buildPath)
     end
 
     def build
@@ -27,11 +28,9 @@ class Target < ISM::Software
         writeFile(path: "#{sourcePath}/LocalConfig.kmk",data: localConfigKmkData)
 
         runLocalTool(name: "Kmk", arguments: "all",
-                path:                   sourcePath,
-                environmentTool:        "Environment")
+                     path: sourcePath)
 
-        runMakeCommand( path:                   "#{sourcePath}/out/linux.amd64/release/bin/src",
-                    environmentTool:        "Environment")
+        runMakeCommand( path:                   "#{sourcePath}/out/linux.amd64/release/bin/src")
     end
     
     def prepareInstallation
@@ -140,8 +139,7 @@ class Target < ISM::Software
 
         runMakeCommand( arguments:              "install",
                     path:                   "#{sourcePath}/out/linux.amd64/release/bin/src",
-                    environment:            {"INSTALL_MOD_PATH" => "#{stagedPath}"},
-                    environmentTool:        "Environment")
+                    environment:            {"INSTALL_MOD_PATH" => "#{stagedPath}"})
 
 
         moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/VBoxCreateUSBNode.sh",

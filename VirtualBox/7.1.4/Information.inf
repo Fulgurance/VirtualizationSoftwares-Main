@@ -32,13 +32,53 @@ OPTIONS
     dependencies:
         @QtLibraries-Main:Qtscxml>=6.0.0 ~ <7.0.0
 ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
     name: Kmk
     type: Binary
     location: Source
     path: kBuild/bin/linux.amd64/kmk
     phases: Build
-    name: Environment
-    type: EnvironmentScript
-    location: Source
-    path: env.sh
-    phases: Build PrepareInstallation
+PROVIDEDENVIRONMENT
+    name: KBUILD_HOST
+    value: linux
+    operation: set
+    scope: local
+    name: KBUILD_HOST_ARCH
+    value: amd64
+    operation: set
+    scope: local
+    name: KBUILD_TARGET
+    value: linux
+    operation: set
+    scope: local
+    name: KBUILD_TARGET_ARCH
+    value: amd64
+    operation: set
+    scope: local
+    name: KBUILD_TARGET_CPU
+    value: blend
+    operation: set
+    scope: local
+    name: KBUILD_TYPE
+    value: release
+    operation: set
+    scope: local
+    name: KBUILD_PATH
+    value: ${sourcePath}/kBuild
+    operation: set
+    scope: local
+    name: KBUILD_DEVTOOLS
+    value: ${sourcePath}/tools
+    operation: set
+    scope: local
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: {{|--disable-sdl}} {{|--disable-qt}} --disable-java --disable-docs --disable-vmmraw
+    phases: Configure
+    tool: Kmk
+    sequence: all
+    phases: Build
