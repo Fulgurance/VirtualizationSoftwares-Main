@@ -10,7 +10,7 @@ WEBSITE
     https://www.virtualbox.org/
 DEPENDENCIES
     @SystemGroups-Main:Vboxusers>=0.1.0
-    @Utilities-Main:Acpica>=0.0.0-20240322
+    @Utilities-Main:Acpica>=20240322
     @BaseLibraries-Main:Libidl>=0.8.14
     @GraphicsLibraries-Main:Glu>=9.0.3
     @ProgrammingTools-Main:Yasm>=1.3.0
@@ -30,7 +30,7 @@ OPTIONS
     description: Enable qt support
     active: true
     dependencies:
-        @QtLibraries-Main:Qtscxml>=6.0.0 ~ <7.0.0
+        @QtLibraries-Main:Qtscxml[6]>=6.0.0
 ALLOWEDLOCALTOOLS
     name: Configure
     type: Script
