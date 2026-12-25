@@ -1,5 +1,5 @@
 class Target < ISM::Software
-    
+
     def configure
         super
 
@@ -32,7 +32,7 @@ class Target < ISM::Software
 
         runMakeCommand( path:                   "#{sourcePath}/out/linux.amd64/release/bin/src")
     end
-    
+
     def prepareInstallation
         super
 
@@ -123,7 +123,6 @@ class Target < ISM::Software
         createDirectory(path: "#{stagedPath}/usr/share/virtualbox")
         createDirectory(path: "#{stagedPath}/usr/share/applications")
 
-
         createSymlink(   target: "/lib/modules/#{mainKernelVersion}/modules.order",
                     path:   "#{moduleDirectory}/modules.order",
                     type:   :symbolicLinkByOverwrite)
@@ -136,11 +135,9 @@ class Target < ISM::Software
                     path:   "#{moduleDirectory}/modules.builtin.modinfo",
                     type:   :symbolicLinkByOverwrite)
 
-
         runMakeCommand( arguments:              "install",
                     path:                   "#{sourcePath}/out/linux.amd64/release/bin/src",
                     environment:            {"INSTALL_MOD_PATH" => "#{stagedPath}"})
-
 
         moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/VBoxCreateUSBNode.sh",
                     newPath:    "#{stagedPath}/usr/lib/udev/VBoxCreateUSBNode.sh")
@@ -160,8 +157,6 @@ class Target < ISM::Software
         moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/virtualbox.desktop",
                     newPath:    "#{stagedPath}/usr/share/applications/virtualbox.desktop")
 
-
-
         virtualboxLibFiles.each do |filename|
 
             moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/#{filename}",
@@ -172,7 +167,6 @@ class Target < ISM::Software
         createSymlink(   target: "VBoxAuth.so",
                     path:   "#{stagedPath}/usr/lib/virtualbox/VRDPAuth.so",
                     type:   :symbolicLinkByOverwrite)
-
 
         virtualboxSymlinks.each do |filename|
 
@@ -194,7 +188,6 @@ class Target < ISM::Software
                     path:   "#{stagedPath}/usr/bin/vboximg-mount",
                     type:   :symbolicLinkByOverwrite)
 
-
         udevData = <<-CODE
         SUBSYSTEM=="usb_device", ACTION!="remove", RUN="/usr/lib/udev/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
         SUBSYSTEM=="usb", ACTION!="remove", ENV{DEVTYPE}=="usb_device", RUN="/usr/lib/udev/VBoxCreateUSBNode.sh $major $minor $attr{bDeviceClass}"
@@ -203,24 +196,9 @@ class Target < ISM::Software
         CODE
         writeFile(path: "#{stagedPath}/usr/lib/udev/rules.d/10-virtualbox.rules",data: udevData)
 
-
         deleteFile(path: "#{moduleDirectory}/modules.order")
         deleteFile(path: "#{moduleDirectory}/modules.builtin")
         deleteFile(path: "#{moduleDirectory}/modules.builtin.modinfo")
-    end
-
-    def install
-        super
-
-        runDepmodCommand
-    end
-
-
-    def showInformations
-        super
-
-        showInfo(message: "After the installation, if you wish a user able to use Virtualbox, add it in the vboxusers system group")
-        showInfo(message: "Please notice as well the module vboxdrv will need to be load")
     end
 
 end

@@ -82,3 +82,8 @@ ALLOWEDARGUMENTS
     tool: Kmk
     sequence: all
     phases: Build
+NOTICES
+    title: USB access
+    description: Add the user to the [group]vboxusers[/group] group
+    title: Kernel module
+    description: Load [module]vboxdrv[/module] before starting a virtual machine
