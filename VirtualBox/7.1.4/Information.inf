@@ -10,25 +10,43 @@ WEBSITE
     https://www.virtualbox.org/
 DEPENDENCIES
     @SystemGroups-Main:Vboxusers>=0.1.0
+
     @Utilities-Main:Acpica>=20240322
+
     @BaseLibraries-Main:Libidl>=0.8.14
+
     @GraphicsLibraries-Main:Glu>=9.0.3
+
     @ProgrammingTools-Main:Yasm>=1.3.0
+
     @MultimediaLibraries-Main:Libvpx>=1.13.0
+
     @Archivers-Main:Makeself>=2.5.0
+
     @GraphicsLibraries-Main:Glslang>=14.2.0
 BUILDDEPENDENCIES
     @Utilities-Main:Acpica>=20240322
+
     @BaseLibraries-Main:Libidl>=0.8.14
+
     @GraphicsLibraries-Main:Glu>=9.0.3
+
     @ProgrammingTools-Main:Yasm>=1.3.0
+
     @MultimediaLibraries-Main:Libvpx>=1.13.0
+
     @Archivers-Main:Makeself>=2.5.0
+
     @GraphicsLibraries-Main:Glslang>=14.2.0
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_MODULES
@@ -54,6 +72,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: configure
     phases: Configure
+
     name: Kmk
     type: Binary
     location: Source
@@ -64,30 +83,37 @@ PROVIDEDENVIRONMENT
     value: linux
     operation: set
     scope: local
+
     name: KBUILD_HOST_ARCH
     value: amd64
     operation: set
     scope: local
+
     name: KBUILD_TARGET
     value: linux
     operation: set
     scope: local
+
     name: KBUILD_TARGET_ARCH
     value: amd64
     operation: set
     scope: local
+
     name: KBUILD_TARGET_CPU
     value: blend
     operation: set
     scope: local
+
     name: KBUILD_TYPE
     value: release
     operation: set
     scope: local
+
     name: KBUILD_PATH
     value: ${sourcePath}/kBuild
     operation: set
     scope: local
+
     name: KBUILD_DEVTOOLS
     value: ${sourcePath}/tools
     operation: set
@@ -96,11 +122,13 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: {{|--disable-sdl}} {{|--disable-qt}} --disable-java --disable-docs --disable-vmmraw
     phases: Configure
+
     tool: Kmk
     sequence: all
     phases: Build
 NOTICES
     title: USB access
     description: Add the user to the [group]vboxusers[/group] group
+
     title: Kernel module
     description: Load [module]vboxdrv[/module] before starting a virtual machine
