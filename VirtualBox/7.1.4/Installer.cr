@@ -9,7 +9,7 @@ class Target < ISM::Software
                                  --disable-java                              \
                                  --disable-docs                              \
                                  --disable-vmmraw",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
@@ -25,12 +25,12 @@ class Target < ISM::Software
         VBOX_WITH_TESTCASES :=
         VBOX_WITH_TESTSUITE :=
         CODE
-        writeFile(path: "#{sourcePath}/LocalConfig.kmk",data: localConfigKmkData)
+        writeFile(path: "#{inSourceBuildPath}/LocalConfig.kmk",data: localConfigKmkData)
 
         runLocalTool(name: "Kmk", arguments: "all",
-                     path: sourcePath)
+                     path: inSourceBuildPath)
 
-        runMakeCommand( path:                   "#{sourcePath}/out/linux.amd64/release/bin/src")
+        runMakeCommand( path:                   "#{inSourceBuildPath}/out/linux.amd64/release/bin/src")
     end
 
     def prepareInstallation
@@ -136,30 +136,30 @@ class Target < ISM::Software
                     type:   :symbolicLinkByOverwrite)
 
         runMakeCommand( arguments:              "install",
-                    path:                   "#{sourcePath}/out/linux.amd64/release/bin/src",
+                    path:                   "#{inSourceBuildPath}/out/linux.amd64/release/bin/src",
                     environment:            {"INSTALL_MOD_PATH" => "#{stagedPath}"})
 
-        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/VBoxCreateUSBNode.sh",
+        moveFile(   path:       "#{inSourceBuildPath}/out/linux.amd64/release/bin/VBoxCreateUSBNode.sh",
                     newPath:    "#{stagedPath}/usr/lib/udev/VBoxCreateUSBNode.sh")
 
-        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/icons",
+        moveFile(   path:       "#{inSourceBuildPath}/out/linux.amd64/release/bin/icons",
                     newPath:    "#{stagedPath}/usr/share/icons/hicolor")
 
-        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/VBox.png",
+        moveFile(   path:       "#{inSourceBuildPath}/out/linux.amd64/release/bin/VBox.png",
                     newPath:    "#{stagedPath}/usr/share/pixmaps/virtualbox.png")
 
-        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/nls",
+        moveFile(   path:       "#{inSourceBuildPath}/out/linux.amd64/release/bin/nls",
                     newPath:    "#{stagedPath}/usr/share/virtualbox/nls")
 
-        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/UnattendedTemplates",
+        moveFile(   path:       "#{inSourceBuildPath}/out/linux.amd64/release/bin/UnattendedTemplates",
                     newPath:    "#{stagedPath}/usr/share/virtualbox/UnattendedTemplates")
 
-        moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/virtualbox.desktop",
+        moveFile(   path:       "#{inSourceBuildPath}/out/linux.amd64/release/bin/virtualbox.desktop",
                     newPath:    "#{stagedPath}/usr/share/applications/virtualbox.desktop")
 
         virtualboxLibFiles.each do |filename|
 
-            moveFile(   path:       "#{sourcePath}/out/linux.amd64/release/bin/#{filename}",
+            moveFile(   path:       "#{inSourceBuildPath}/out/linux.amd64/release/bin/#{filename}",
                         newPath:    "#{stagedPath}/usr/lib/virtualbox/#{filename}")
 
         end
