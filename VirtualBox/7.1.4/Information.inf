@@ -114,3 +114,5 @@ NOTICES
 
     title: Kernel module
     description: Load [module]vboxdrv[/module] before starting a virtual machine
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild
